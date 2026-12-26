@@ -1,3 +1,6 @@
+export type EntityType = "empresa" | "municipio" | "particular";
+export type ServiceInterest = "gestion" | "software" | "seguridad" | "consultoria";
+
 export interface ServicePillar {
   id: string;
   title: string;
@@ -15,24 +18,23 @@ export interface ValuePoint {
   scientificRigor: string;
 }
 
-export interface ContactMessage {
-  id: string;
-  name: string;
-  email: string;
-  entityName?: string;
-  entityType: "municipio" | "empresa" | "particular";
-  serviceInterest: "gestion" | "software" | "seguridad" | "consultoria";
+export interface ContactPrefill {
+  entityType?: EntityType;
+  serviceInterest?: ServiceInterest;
   message: string;
-  createdAt: string;
+  sourceLabel?: string;
+  timestamp: number;
 }
 
 export interface Project {
-  id: string;
+  id: "mercados" | "cementerios" | "citas_medicas" | "transporte" | "otros";
   title: string;
-  client?: string;
+  client: string;
+  category: string;
+  serviceInterest: ServiceInterest;
   description: string;
   features: string[];
   techStack: string[];
-  imagePlaceholder: string;
-  colorAccents: string;
+  accentColor: string;
+  badgeStyle: string;
 }
