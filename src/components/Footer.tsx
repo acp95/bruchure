@@ -1,4 +1,4 @@
-import { Cpu, Github, Linkedin, ExternalLink, Mail } from "lucide-react";
+import { Github, Linkedin, ExternalLink, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { siteConfig, buildWhatsAppUrl } from "../config";
 
@@ -9,29 +9,29 @@ export default function Footer() {
   );
 
   return (
-    <footer className="bg-slate-50 border-t border-slate-200 py-12 text-slate-600 font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0 text-center md:text-left">
-          {/* Brand block */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-center md:justify-start space-x-2 text-slate-900">
-              <Cpu className="w-5 h-5 text-indigo-600" />
-              <span className="font-display font-bold text-base uppercase tracking-tight">
+    <footer className="bg-white border-t border-slate-200/80 py-12 text-slate-600">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-center md:justify-start gap-2.5">
+              <span className="w-7 h-7 rounded-lg bg-slate-900 text-white font-display font-bold text-xs flex items-center justify-center">
+                PC
+              </span>
+              <span className="font-display font-bold text-base text-slate-950 tracking-tight">
                 {siteConfig.fullName}
               </span>
             </div>
-            <p className="text-xs text-slate-600 max-w-sm leading-relaxed">
-              Ingeniero en Informática (CIP {siteConfig.cip}) &amp; Desarrollador Full-Stack. Egresado de Maestría en Ciencias de la Computación con enfoque en Sistemas de Gestión Web, Ciencia de Datos y Redes UniFi/Cloud.
+            <p className="text-xs text-slate-500 max-w-md leading-relaxed">
+              Ingeniero en Informática (CIP {siteConfig.cip}) y Desarrollador Full Stack. Sistemas de gestión web, analítica de datos y redes Ubiquiti UniFi.
             </p>
           </div>
 
-          {/* Direct Links */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 hover:text-indigo-700 px-3.5 py-2 transition-colors font-semibold"
+              className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/80 hover:border-blue-300 text-slate-700 hover:text-blue-600 px-4 py-2 transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-indigo-600" />
+              <Mail className="w-3.5 h-3.5" />
               <span>{siteConfig.email}</span>
             </a>
 
@@ -40,7 +40,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Perfil de GitHub"
-              className="inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:border-slate-400 text-slate-700 hover:text-slate-900 px-3.5 py-2 transition-colors font-semibold"
+              className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/80 hover:border-slate-300 text-slate-700 hover:text-slate-950 px-4 py-2 transition-colors"
             >
               <Github className="w-3.5 h-3.5" />
               <span>GitHub</span>
@@ -53,7 +53,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Perfil de LinkedIn"
-                className="inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-700 px-3.5 py-2 transition-colors font-semibold"
+                className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/80 hover:border-blue-300 text-slate-700 hover:text-blue-700 px-4 py-2 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
@@ -67,7 +67,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contactar por WhatsApp"
-                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 transition-colors font-semibold"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 transition-colors"
               >
                 <FaWhatsapp className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>
@@ -76,18 +76,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-t border-slate-200 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono text-slate-500 gap-4">
+        <div className="border-t border-slate-200/70 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-3">
           <p>
             © {currentYear} {siteConfig.fullName}. Todos los derechos reservados.
           </p>
-          <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 uppercase tracking-wider font-semibold">
-            <span>Ingeniería de Software</span>
-            <span>•</span>
-            <span>Alta Disponibilidad</span>
-            <span>•</span>
-            <span>Conectividad Ubiquiti</span>
-          </div>
+          <p>{siteConfig.location}</p>
         </div>
       </div>
     </footer>

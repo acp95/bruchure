@@ -28,10 +28,10 @@ const ENTITY_LABELS: Record<EntityType, string> = {
 };
 
 const SERVICE_LABELS: Record<ServiceInterest, string> = {
-  gestion: "Plataformas y Sistemas de Gestión Web",
-  software: "Ciencia de Datos & Software a la Medida",
-  seguridad: "Infraestructura de Redes & Servidores (Ubiquiti)",
-  consultoria: "Consultoría Estratégica / Sesión de Viabilidad",
+  gestion: "Sistemas de Gestión Web",
+  software: "Analítica y Software a Medida",
+  seguridad: "Redes Ubiquiti e Infraestructura",
+  consultoria: "Consultoría y Evaluación Técnica",
 };
 
 interface SubmittedPayload {
@@ -58,7 +58,6 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
 
   const nameInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync prefill from ProjectsSection or InteractiveEstimator cleanly via React state
   useEffect(() => {
     if (!prefill) return;
     if (prefill.entityType) setEntityType(prefill.entityType);
@@ -124,7 +123,7 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
         });
 
         if (!res.ok) {
-          throw new Error("No se pudo enviar el formulario a través del servidor.");
+          throw new Error("No se pudo enviar el formulario en este momento.");
         }
 
         setSubmittedPayload({ ...formatted, deliveryMode: "api" });
@@ -161,14 +160,13 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
         setMessage("");
         setPrefillSource(null);
       } else {
-        // Static-site zero-config delivery: launch real mailto client + provide copy/WhatsApp options
         window.location.href = formatted.mailtoUrl;
         setSubmittedPayload({ ...formatted, deliveryMode: "mailto" });
       }
     } catch (err) {
       setSubmitError(
         err instanceof Error
-          ? `${err.message} Puedes enviar tu mensaje directamente a ${siteConfig.email}.`
+          ? `${err.message} Puedes escribir directamente a ${siteConfig.email}.`
           : `Ocurrió un error al enviar. Puedes escribir directamente a ${siteConfig.email}.`
       );
     } finally {
@@ -192,41 +190,35 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
   );
 
   return (
-    <section id="contacto" className="py-20 bg-white relative border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <section id="contacto" className="py-24 bg-slate-50/80 border-t border-slate-200/70">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <span className="text-indigo-700 font-mono text-xs font-bold uppercase tracking-[0.25em] block">
-                [ 05 // CONVERSACIÓN DIRECTA ]
-              </span>
-              <h2 className="font-display font-bold text-3xl sm:text-5xl text-slate-900 tracking-tight uppercase leading-none">
-                Conversemos sobre su idea
+              <p className="text-sm font-semibold text-blue-600">Contacto</p>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-950 tracking-[-0.025em] leading-tight">
+                Conversemos sobre tu proyecto.
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                ¿Busca optimizar los procesos de su organización con software a medida, implementar tableros analíticos o desplegar una red Ubiquiti unificada? Agendemos una llamada para evaluar viabilidad técnica y ruta de implementación.
+              <p className="text-slate-600 text-base leading-relaxed">
+                Cuéntame qué proceso deseas optimizar o qué sistema necesitas implementar. Analizamos la viabilidad técnica y definimos un plan claro.
               </p>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="flex items-start space-x-4 bg-slate-50 p-4 border border-slate-200 hover:border-indigo-400 transition-colors duration-200 group"
+                className="flex items-start gap-4 rounded-2xl bg-white p-4 border border-slate-200/80 hover:border-blue-300 transition-colors shadow-2xs group"
               >
-                <div className="p-3 bg-indigo-50 border border-indigo-100 text-indigo-600 shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-slate-600 text-[10px] font-bold font-mono tracking-widest uppercase mb-1">
-                    EMAIL DIRECTO DE INGENIERÍA
-                  </h3>
-                  <p className="text-slate-900 group-hover:text-indigo-700 text-sm font-bold break-all transition-colors">
+                  <p className="text-xs font-medium text-slate-500">Correo directo</p>
+                  <p className="text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors break-all">
                     {siteConfig.email}
                   </p>
-                  <span className="text-[11px] text-slate-500 font-mono block mt-1">
-                    Respuesta garantizada en menos de 24 horas
-                  </span>
+                  <p className="text-xs text-slate-500 mt-0.5">Respuesta en menos de 24 horas</p>
                 </div>
               </a>
 
@@ -235,87 +227,77 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                   href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start space-x-4 bg-emerald-50/60 p-4 border border-emerald-200 hover:border-emerald-400 transition-colors duration-200 group"
+                  className="flex items-start gap-4 rounded-2xl bg-white p-4 border border-emerald-200/80 hover:border-emerald-400 transition-colors shadow-2xs group"
                 >
-                  <div className="p-3 bg-emerald-600 text-white shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                     <FaWhatsapp className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-emerald-800 text-[10px] font-bold font-mono tracking-widest uppercase mb-1">
-                      ATENCIÓN DIRECTA POR WHATSAPP
-                    </h3>
-                    <p className="text-slate-900 group-hover:text-emerald-700 text-sm font-bold inline-flex items-center gap-1.5">
-                      <span>Iniciar conversación inmediata</span>
+                    <p className="text-xs font-medium text-emerald-700">WhatsApp directo</p>
+                    <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700 inline-flex items-center gap-1.5">
+                      <span>Iniciar conversación</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </p>
-                    <span className="text-[11px] text-slate-600 font-mono block mt-1">
-                      Ideal para coordinar demos o consultas rápidas
-                    </span>
+                    <p className="text-xs text-slate-500 mt-0.5">Ideal para coordinar demos rápidas</p>
                   </div>
                 </a>
               )}
 
-              <div className="flex items-start space-x-4 bg-slate-50 p-4 border border-slate-200">
-                <div className="p-3 bg-indigo-50 border border-indigo-100 text-indigo-600 shrink-0">
+              <div className="flex items-start gap-4 rounded-2xl bg-white p-4 border border-slate-200/80 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-slate-600 text-[10px] font-bold font-mono tracking-widest uppercase mb-1">
-                    CONSULTORÍA ESTRATÉGICA
-                  </h3>
-                  <p className="text-slate-900 text-sm font-bold">{siteConfig.schedule}</p>
-                  <span className="text-[11px] text-slate-500 font-mono block mt-1">
-                    Reuniones virtuales vía Google Meet o Zoom
-                  </span>
+                  <p className="text-xs font-medium text-slate-500">Horario de atención</p>
+                  <p className="text-sm font-semibold text-slate-900">{siteConfig.schedule}</p>
+                  <p className="text-xs text-slate-500 mt-0.5">Reuniones vía Google Meet o Zoom</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-4 bg-slate-50 p-4 border border-slate-200">
-                <div className="p-3 bg-indigo-50 border border-indigo-100 text-indigo-600 shrink-0">
+              <div className="flex items-start gap-4 rounded-2xl bg-white p-4 border border-slate-200/80 shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-slate-600 text-[10px] font-bold font-mono tracking-widest uppercase mb-1">
-                    GARANTÍA DE CONFIDENCIALIDAD
-                  </h3>
-                  <p className="text-slate-600 text-xs leading-relaxed mt-1 font-medium">
-                    Todo acceso, diagnóstico o documentación técnica compartida se maneja bajo estrictos Acuerdos de No Divulgación (NDA).
+                  <p className="text-xs font-medium text-slate-500">Confidencialidad</p>
+                  <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
+                    Toda información técnica o diagnóstico compartido se trata bajo acuerdo de confidencialidad (NDA).
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Fixed lg:col-span-7 */}
+          {/* Right Column: Clean Minimalist Form Card */}
           <div className="lg:col-span-7">
-            <div className="bg-white border border-slate-200 p-6 sm:p-10 surface-elevated relative corner-brackets">
+            <div className="rounded-3xl card-soft p-6 sm:p-10">
               <AnimatePresence mode="wait">
                 {!submittedPayload ? (
                   <motion.form
                     key="form"
                     onSubmit={handleSubmit}
-                    className="space-y-4"
+                    className="space-y-5"
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                   >
-                    <div className="pb-4 border-b border-slate-200 mb-4">
-                      <h3 className="text-slate-900 font-display font-bold text-xl uppercase tracking-tight">
-                        Agendar Sesión Informativa
+                    <div className="space-y-1 pb-2">
+                      <h3 className="font-display font-bold text-xl text-slate-950 tracking-tight">
+                        Agendar sesión informativa
                       </h3>
-                      <p className="text-xs text-slate-500 mt-1 font-mono">
-                        Complete los detalles y le responderemos en menos de 24 horas.
+                      <p className="text-sm text-slate-500">
+                        Completa el formulario y coordinaremos una llamada breve.
                       </p>
                     </div>
 
                     {prefillSource && (
-                      <div className="bg-indigo-50 border border-indigo-200 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-indigo-900">
-                        <span className="font-mono font-semibold">
+                      <div className="rounded-xl bg-blue-50 border border-blue-200/80 px-4 py-3 flex items-center justify-between gap-2 text-xs text-blue-900">
+                        <span>
                           Consulta precargada desde: <strong>{prefillSource}</strong>
                         </span>
                         <button
                           type="button"
                           onClick={() => setPrefillSource(null)}
-                          className="text-indigo-700 hover:text-indigo-900 font-mono text-[10px] uppercase font-bold underline cursor-pointer shrink-0"
+                          className="text-blue-700 hover:text-blue-900 font-medium underline cursor-pointer shrink-0"
                         >
                           Ocultar
                         </button>
@@ -325,7 +307,7 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                     {submitError && (
                       <div
                         role="alert"
-                        className="bg-rose-50 border border-rose-200 px-3.5 py-3 flex items-start gap-2.5 text-xs text-rose-800 font-medium"
+                        className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 flex items-start gap-2.5 text-xs text-rose-800"
                       >
                         <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                         <span>{submitError}</span>
@@ -334,11 +316,8 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label
-                          htmlFor="name"
-                          className="text-[10px] text-slate-600 font-mono uppercase tracking-widest block font-bold"
-                        >
-                          Nombre Completo *
+                        <label htmlFor="name" className="text-xs font-medium text-slate-700 block">
+                          Nombre completo *
                         </label>
                         <input
                           ref={nameInputRef}
@@ -348,17 +327,14 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          placeholder="p. ej. Ing. Carlos Mendoza"
-                          className="w-full bg-slate-50 border border-slate-300 text-slate-900 py-3 px-4 text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/30 transition-all font-sans font-medium"
+                          placeholder="Carlos Mendoza"
+                          className="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-slate-900 py-3 px-4 text-sm focus:bg-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label
-                          htmlFor="email"
-                          className="text-[10px] text-slate-600 font-mono uppercase tracking-widest block font-bold"
-                        >
-                          Correo de Contacto *
+                        <label htmlFor="email" className="text-xs font-medium text-slate-700 block">
+                          Correo electrónico *
                         </label>
                         <input
                           id="email"
@@ -367,19 +343,16 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="ejemplo@entidad.gob.pe"
-                          className="w-full bg-slate-50 border border-slate-300 text-slate-900 py-3 px-4 text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/30 transition-all font-sans font-medium"
+                          placeholder="nombre@organizacion.pe"
+                          className="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-slate-900 py-3 px-4 text-sm focus:bg-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label
-                          htmlFor="entityName"
-                          className="text-[10px] text-slate-600 font-mono uppercase tracking-widest block font-bold"
-                        >
-                          Institución / Empresa
+                        <label htmlFor="entityName" className="text-xs font-medium text-slate-700 block">
+                          Empresa o institución
                         </label>
                         <input
                           id="entityName"
@@ -387,17 +360,14 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                           type="text"
                           value={entityName}
                           onChange={(e) => setEntityName(e.target.value)}
-                          placeholder="Municipalidad o Razón Social"
-                          className="w-full bg-slate-50 border border-slate-300 text-slate-900 py-3 px-4 text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/30 transition-all font-sans font-medium"
+                          placeholder="Razón social o municipalidad"
+                          className="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-slate-900 py-3 px-4 text-sm focus:bg-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label
-                          htmlFor="entityType"
-                          className="text-[10px] text-slate-600 font-mono uppercase tracking-widest block font-bold"
-                        >
-                          Tipo de Entidad
+                        <label htmlFor="entityType" className="text-xs font-medium text-slate-700 block">
+                          Tipo de entidad
                         </label>
                         <div className="relative">
                           <select
@@ -405,23 +375,20 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                             name="entityType"
                             value={entityType}
                             onChange={(e) => setEntityType(e.target.value as EntityType)}
-                            className="w-full bg-slate-50 border border-slate-300 text-slate-900 py-3 px-4 pr-10 text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/30 transition-all appearance-none font-sans cursor-pointer font-medium"
+                            className="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-slate-900 py-3 px-4 pr-10 text-sm focus:bg-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all appearance-none cursor-pointer"
                           >
                             <option value="empresa">{ENTITY_LABELS.empresa}</option>
                             <option value="municipio">{ENTITY_LABELS.municipio}</option>
                             <option value="particular">{ENTITY_LABELS.particular}</option>
                           </select>
-                          <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label
-                        htmlFor="serviceInterest"
-                        className="text-[10px] text-slate-600 font-mono uppercase tracking-widest block font-bold"
-                      >
-                        Pilar de Servicio de Interés
+                      <label htmlFor="serviceInterest" className="text-xs font-medium text-slate-700 block">
+                        Servicio de interés
                       </label>
                       <div className="relative">
                         <select
@@ -429,23 +396,20 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                           name="serviceInterest"
                           value={serviceInterest}
                           onChange={(e) => setServiceInterest(e.target.value as ServiceInterest)}
-                          className="w-full bg-slate-50 border border-slate-300 text-slate-900 py-3 px-4 pr-10 text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/30 transition-all appearance-none font-sans cursor-pointer font-medium"
+                          className="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-slate-900 py-3 px-4 pr-10 text-sm focus:bg-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all appearance-none cursor-pointer"
                         >
                           <option value="gestion">{SERVICE_LABELS.gestion}</option>
                           <option value="software">{SERVICE_LABELS.software}</option>
                           <option value="seguridad">{SERVICE_LABELS.seguridad}</option>
                           <option value="consultoria">{SERVICE_LABELS.consultoria}</option>
                         </select>
-                        <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label
-                        htmlFor="message"
-                        className="text-[10px] text-slate-600 font-mono uppercase tracking-widest block font-bold"
-                      >
-                        Foco de la Consulta / Mensaje *
+                      <label htmlFor="message" className="text-xs font-medium text-slate-700 block">
+                        Detalle de la consulta *
                       </label>
                       <textarea
                         id="message"
@@ -454,15 +418,15 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                         rows={4}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Cuéntanos brevemente qué buscas lograr: optimizar recaudación, desarrollar un sistema web, interconectar sedes o implementar analítica de datos."
-                        className="w-full bg-slate-50 border border-slate-300 text-slate-900 py-3 px-4 text-sm focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600/30 transition-all font-sans resize-y font-medium"
+                        placeholder="Cuéntame brevemente qué necesitas resolver y qué plazos manejas."
+                        className="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-slate-900 py-3 px-4 text-sm focus:bg-white focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all resize-y"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-slate-900 hover:bg-indigo-600 disabled:bg-slate-300 text-white font-mono text-xs font-bold uppercase tracking-[0.2em] py-4 transition-colors duration-200 flex items-center justify-center space-x-2.5 cursor-pointer shadow-sm"
+                      className="w-full rounded-full bg-slate-900 hover:bg-blue-600 disabled:bg-slate-300 text-white text-sm font-medium py-3.5 px-6 transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
                       {isSubmitting ? (
                         <>
@@ -474,8 +438,8 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                           <Send className="w-4 h-4" />
                           <span>
                             {siteConfig.formspreeEndpoint || siteConfig.web3FormsKey
-                              ? "Enviar Consulta"
-                              : "Preparar y Enviar por Correo"}
+                              ? "Enviar consulta"
+                              : "Preparar y enviar por correo"}
                           </span>
                         </>
                       )}
@@ -484,33 +448,33 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                 ) : (
                   <motion.div
                     key="success"
-                    className="py-8 px-4 text-center space-y-6 flex flex-col items-center"
+                    className="py-8 px-2 text-center space-y-6 flex flex-col items-center"
                     initial={{ opacity: 0, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25 }}
                   >
-                    <div className="bg-indigo-50 border border-indigo-200 p-4 text-indigo-600">
-                      <CheckCircle2 className="w-12 h-12" />
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                      <CheckCircle2 className="w-8 h-8" />
                     </div>
 
-                    <div className="space-y-2 max-w-lg mx-auto">
-                      <h3 className="text-2xl font-display font-bold text-slate-900 uppercase tracking-tight">
+                    <div className="space-y-2 max-w-md mx-auto">
+                      <h3 className="text-2xl font-display font-bold text-slate-950 tracking-tight">
                         {submittedPayload.deliveryMode === "api"
-                          ? "Consulta Enviada"
-                          : "Correo Preparado para Envío"}
+                          ? "Consulta enviada"
+                          : "Correo listo para enviar"}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed font-medium">
+                      <p className="text-sm text-slate-600 leading-relaxed">
                         {submittedPayload.deliveryMode === "api"
-                          ? `Tu consulta fue enviada correctamente a ${siteConfig.email}. Nos pondremos en contacto en menos de 24 horas.`
-                          : `Abrimos tu aplicación de correo con el mensaje prellenado para ${siteConfig.email}. Si no se abrió automáticamente, usa cualquiera de los accesos directos abajo.`}
+                          ? `Tu consulta llegó correctamente a ${siteConfig.email}. Te responderé en menos de 24 horas.`
+                          : `Abrimos tu aplicación de correo con el mensaje prellenado para ${siteConfig.email}. Si no se abrió, usa cualquiera de los botones abajo.`}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap justify-center gap-3 w-full max-w-md">
+                    <div className="flex flex-wrap justify-center gap-3 w-full">
                       {submittedPayload.deliveryMode === "mailto" && (
                         <a
                           href={submittedPayload.mailtoUrl}
-                          className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 transition-colors"
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 transition-colors"
                         >
                           <Mail className="w-4 h-4" />
                           <span>Abrir correo</span>
@@ -520,7 +484,7 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                       <button
                         type="button"
                         onClick={handleCopySummary}
-                        className="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-medium px-5 py-2.5 transition-colors cursor-pointer"
                       >
                         {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                         <span>{copied ? "Copiado" : "Copiar resumen"}</span>
@@ -531,7 +495,7 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                           href={submittedPayload.whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 transition-colors"
+                          className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-5 py-2.5 transition-colors"
                         >
                           <FaWhatsapp className="w-4 h-4" />
                           <span>Enviar por WhatsApp</span>
@@ -542,9 +506,9 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                     <button
                       type="button"
                       onClick={() => setSubmittedPayload(null)}
-                      className="text-xs font-mono text-indigo-700 hover:text-slate-900 underline font-bold transition-colors cursor-pointer pt-2"
+                      className="text-sm font-medium text-blue-600 hover:text-slate-900 transition-colors cursor-pointer pt-1"
                     >
-                      [ Editar o enviar otra consulta ]
+                      Enviar otra consulta
                     </button>
                   </motion.div>
                 )}
