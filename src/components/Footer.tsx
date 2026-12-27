@@ -9,27 +9,25 @@ export default function Footer() {
   );
 
   return (
-    <footer className="bg-white border-t border-slate-200/80 py-12 text-slate-600">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+    <footer className="bg-[#05070B] border-t border-white/[0.08] py-12 text-slate-400">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
           <div className="space-y-1.5">
             <div className="flex items-center justify-center md:justify-start gap-2.5">
-              <span className="w-7 h-7 rounded-lg bg-slate-900 text-white font-display font-bold text-xs flex items-center justify-center">
-                PC
-              </span>
-              <span className="font-display font-bold text-base text-slate-950 tracking-tight">
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
+              <span className="font-display font-bold text-base text-white tracking-tight uppercase">
                 {siteConfig.fullName}
               </span>
             </div>
-            <p className="text-xs text-slate-500 max-w-md leading-relaxed">
-              Ingeniero en Informática (CIP {siteConfig.cip}) y Desarrollador Full Stack. Sistemas de gestión web, analítica de datos y redes Ubiquiti UniFi.
+            <p className="text-xs text-slate-400 max-w-md leading-relaxed">
+              Ingeniero en Informática (CIP {siteConfig.cip}) y Desarrollador Full Stack. Arquitectura de software, analítica de datos y redes Ubiquiti UniFi.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/80 hover:border-blue-300 text-slate-700 hover:text-blue-600 px-4 py-2 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-blue-500/40 text-slate-200 hover:text-blue-400 px-4 py-2 transition-colors"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{siteConfig.email}</span>
@@ -40,7 +38,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Perfil de GitHub"
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/80 hover:border-slate-300 text-slate-700 hover:text-slate-950 px-4 py-2 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-white/25 text-slate-200 hover:text-white px-4 py-2 transition-colors"
             >
               <Github className="w-3.5 h-3.5" />
               <span>GitHub</span>
@@ -53,7 +51,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Perfil de LinkedIn"
-                className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/80 hover:border-blue-300 text-slate-700 hover:text-blue-700 px-4 py-2 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-blue-500/40 text-slate-200 hover:text-blue-400 px-4 py-2 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>
@@ -67,7 +65,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contactar por WhatsApp"
-                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 transition-colors"
               >
                 <FaWhatsapp className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>
@@ -76,11 +74,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-200/70 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-3">
+        <div className="border-t border-white/[0.06] mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-3">
           <p>
             © {currentYear} {siteConfig.fullName}. Todos los derechos reservados.
           </p>
-          <p>{siteConfig.location}</p>
+          <p className="font-mono">{siteConfig.location}</p>
         </div>
       </div>
     </footer>

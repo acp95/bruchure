@@ -1,8 +1,8 @@
 import { useState, useCallback } from "react";
 import Navigation from "./components/Navigation";
 import HeroSection from "./components/HeroSection";
-import ServicesSection from "./components/ServicesSection";
 import ProjectsSection from "./components/ProjectsSection";
+import ServicesSection from "./components/ServicesSection";
 import ContactCTA from "./components/ContactCTA";
 import Footer from "./components/Footer";
 import { ContactPrefill } from "./types";
@@ -29,12 +29,12 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden selection:bg-blue-600 selection:text-white antialiased font-sans">
+    <div className="min-h-screen bg-[#06080D] text-slate-100 overflow-x-hidden selection:bg-blue-600 selection:text-white antialiased font-sans">
       <Navigation />
       <main>
         <HeroSection />
-        <ServicesSection />
         <ProjectsSection onSelectProject={handlePrefillContact} />
+        <ServicesSection />
         <ContactCTA prefill={contactPrefill} />
       </main>
       <Footer />
@@ -45,7 +45,7 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contactar por WhatsApp"
-          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-5 py-3 shadow-lg transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-3 shadow-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
         >
           <FaWhatsapp className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline">WhatsApp</span>

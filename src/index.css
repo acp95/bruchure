@@ -1,72 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #06080d;
+    color: #f1f5f9;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #ffffff;
-    color: #0f172a;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #06080d;
+    color: #f1f5f9;
   }
 
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 6.5rem;
   }
 }
 
 @layer utilities {
-  .card-soft {
-    background: #ffffff;
-    border: 1px solid rgba(226, 232, 240, 0.85);
+  .cobalt-spotlight {
+    background:
+      radial-gradient(60% 50% at 82% 18%, rgba(37, 99, 235, 0.24) 0%, rgba(37, 99, 235, 0.06) 45%, transparent 75%),
+      radial-gradient(45% 40% at 15% 28%, rgba(29, 78, 216, 0.14) 0%, transparent 70%);
+  }
+
+  .studio-card {
+    background: linear-gradient(180deg, rgba(16, 23, 38, 0.92) 0%, rgba(10, 14, 24, 0.96) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.03),
-      0 10px 30px -15px rgba(15, 23, 42, 0.07);
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 20px 50px -20px rgba(0, 0, 0, 0.75);
   }
 
-  .card-soft-hover {
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  .studio-card-hover {
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .card-soft-hover:hover {
+  .studio-card-hover:hover {
+    border-color: rgba(59, 130, 246, 0.42);
     transform: translateY(-2px);
-    border-color: rgba(203, 213, 225, 0.95);
     box-shadow:
-      0 4px 10px rgba(15, 23, 42, 0.04),
-      0 18px 40px -16px rgba(15, 23, 42, 0.11);
+      inset 0 1px 0 rgba(96, 165, 250, 0.14),
+      0 24px 60px -20px rgba(37, 99, 235, 0.22);
   }
 
-  .preview-frame {
+  .cobalt-glow-btn {
     box-shadow:
-      0 1px 3px rgba(15, 23, 42, 0.05),
-      0 20px 50px -20px rgba(15, 23, 42, 0.14);
+      0 0 0 1px rgba(96, 165, 250, 0.3),
+      0 10px 30px -8px rgba(37, 99, 235, 0.6);
+  }
+
+  .cobalt-glow-btn:hover {
+    box-shadow:
+      0 0 0 1px rgba(147, 197, 253, 0.45),
+      0 14px 36px -6px rgba(59, 130, 246, 0.72);
   }
 }
 
-/* Subtle minimalist scrollbar */
+/* Sleek dark scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #06080d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #1e293b;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #334155;
 }
