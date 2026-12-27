@@ -1,6 +1,7 @@
 import { Check, Layers, BarChart3, Shield, Award, Cpu, FileCheck } from "lucide-react";
 import { motion } from "motion/react";
 import { servicesData, principlesData } from "../data";
+import TechBadge from "./TechBadge";
 
 export default function ServicesSection() {
   const getServiceIcon = (iconName: string) => {
@@ -17,26 +18,26 @@ export default function ServicesSection() {
   };
 
   const getPrincipleIcon = (idx: number) => {
-    if (idx === 0) return <Cpu className="w-4 h-4 text-blue-400" />;
-    if (idx === 1) return <Award className="w-4 h-4 text-blue-400" />;
-    return <FileCheck className="w-4 h-4 text-blue-400" />;
+    if (idx === 0) return <Cpu className="w-4 h-4 text-blue-400 shrink-0" />;
+    if (idx === 1) return <Award className="w-4 h-4 text-blue-400 shrink-0" />;
+    return <FileCheck className="w-4 h-4 text-blue-400 shrink-0" />;
   };
 
   return (
-    <section id="servicios" className="py-24 relative border-t border-white/[0.06] bg-[#080B13]">
+    <section id="servicios" className="py-16 sm:py-24 relative border-t border-white/[0.06] bg-[#080B13]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[240px] rounded-full bg-blue-600/10 blur-[120px]"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[360px] sm:w-[680px] h-[220px] rounded-full bg-blue-600/10 blur-[120px]"
       />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-14">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-blue-400">
               02 / Servicios e Infraestructura
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em] leading-tight">
+            <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em] leading-tight">
               Ingeniería integral de extremo a extremo.
             </h2>
           </div>
@@ -45,8 +46,8 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* 3 Dark Studio Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* 3 Dark Studio Cards — 1 col mobile, balanced 2+1 on tablet, 3 cols on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {servicesData.map((pillar, index) => (
             <motion.article
               key={pillar.id}
@@ -54,10 +55,12 @@ export default function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="rounded-2xl studio-card studio-card-hover p-8 flex flex-col justify-between"
+              className={`rounded-2xl studio-card studio-card-hover p-6 sm:p-8 flex flex-col justify-between ${
+                index === 2 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-5 sm:mb-6">
                   <div className="w-11 h-11 rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400 flex items-center justify-center">
                     {getServiceIcon(pillar.iconName)}
                   </div>
@@ -66,7 +69,7 @@ export default function ServicesSection() {
                   </span>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-white tracking-tight mb-3">
+                <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight mb-3">
                   {pillar.title}
                 </h3>
 
@@ -88,12 +91,7 @@ export default function ServicesSection() {
 
               <div className="pt-5 border-t border-white/[0.07] flex flex-wrap gap-1.5">
                 {pillar.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full bg-white/[0.05] border border-white/10 text-slate-300 text-xs font-medium px-3 py-1"
-                  >
-                    {tech}
-                  </span>
+                  <TechBadge key={tech} name={tech} size="sm" />
                 ))}
               </div>
             </motion.article>
@@ -101,7 +99,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Compact Dark Engineering Principles Strip */}
-        <div className="mt-14 pt-12 border-t border-white/[0.08] grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="mt-12 sm:mt-14 pt-10 sm:pt-12 border-t border-white/[0.08] grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {principlesData.map((item, idx) => (
             <div key={item.title} className="space-y-2">
               <div className="inline-flex items-center gap-2.5 text-white font-display font-semibold text-base">

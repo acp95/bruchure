@@ -190,24 +190,24 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
   );
 
   return (
-    <section id="contacto" className="py-24 relative border-t border-white/[0.06] bg-[#06080D] overflow-hidden">
+    <section id="contacto" className="py-16 sm:py-24 relative border-t border-white/[0.06] bg-[#06080D] overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 w-[520px] h-[300px] rounded-full bg-blue-600/12 blur-[130px]"
+        className="pointer-events-none absolute bottom-0 right-1/4 w-[320px] sm:w-[520px] h-[240px] sm:h-[300px] rounded-full bg-blue-600/12 blur-[130px]"
       />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-6 sm:space-y-8 min-w-0">
             <div className="space-y-3">
               <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-blue-400">
                 03 / Contacto Directo
               </p>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em] leading-tight">
+              <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em] leading-tight">
                 Iniciemos tu próximo proyecto.
               </h2>
-              <p className="text-slate-400 text-base leading-relaxed">
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
                 Cuéntame qué proceso deseas modernizar o qué arquitectura necesitas implementar. Evaluamos la viabilidad técnica y trazamos una hoja de ruta clara.
               </p>
             </div>
@@ -239,7 +239,7 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
                     <FaWhatsapp className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-mono text-emerald-400 uppercase tracking-wider">WhatsApp directo</p>
                     <p className="text-sm font-semibold text-white group-hover:text-emerald-300 inline-flex items-center gap-1.5 mt-0.5">
                       <span>Iniciar conversación</span>
@@ -254,7 +254,7 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                 <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 text-slate-300 flex items-center justify-center shrink-0">
                   <Calendar className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-mono text-slate-400 uppercase tracking-wider">Horario de atención</p>
                   <p className="text-sm font-semibold text-white mt-0.5">{siteConfig.schedule}</p>
                   <p className="text-xs text-slate-500 mt-0.5">Reuniones vía Google Meet o Zoom</p>
@@ -265,7 +265,7 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
                 <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 text-slate-300 flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-mono text-slate-400 uppercase tracking-wider">Confidencialidad</p>
                   <p className="text-xs text-slate-400 leading-relaxed mt-1">
                     Toda información técnica o diagnóstico compartido se maneja bajo acuerdos de confidencialidad (NDA).
@@ -276,8 +276,8 @@ export default function ContactCTA({ prefill }: ContactCTAProps) {
           </div>
 
           {/* Right Column: Dark Studio Form Card */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl studio-card p-6 sm:p-10">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="rounded-2xl studio-card p-5 sm:p-8 lg:p-10">
               <AnimatePresence mode="wait">
                 {!submittedPayload ? (
                   <motion.form

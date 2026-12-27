@@ -28,28 +28,28 @@ export default function Navigation() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-4">
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4">
       <nav
         aria-label="Navegación principal"
         className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 border ${
           isScrolled
-            ? "bg-[#090D16]/90 backdrop-blur-xl border-white/12 shadow-[0_16px_45px_-15px_rgba(0,0,0,0.85)] py-3 px-5"
-            : "bg-[#0B101B]/75 backdrop-blur-xl border-white/10 shadow-[0_12px_35px_-15px_rgba(0,0,0,0.65)] py-3.5 px-5"
+            ? "bg-[#090D16]/90 backdrop-blur-xl border-white/12 shadow-[0_16px_45px_-15px_rgba(0,0,0,0.85)] py-2.5 sm:py-3 px-4 sm:px-5"
+            : "bg-[#0B101B]/75 backdrop-blur-xl border-white/10 shadow-[0_12px_35px_-15px_rgba(0,0,0,0.65)] py-3 sm:py-3.5 px-4 sm:px-5"
         }`}
       >
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-3">
           {/* Brand Left */}
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-3 cursor-pointer text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 rounded-lg"
+            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer text-left group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 rounded-lg min-w-0"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.9)] shrink-0" />
-            <div className="flex flex-wrap items-baseline gap-x-2.5">
-              <span className="font-display font-bold text-sm sm:text-[15px] tracking-tight text-white uppercase">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 min-w-0">
+              <span className="font-display font-bold text-sm sm:text-[15px] tracking-tight text-white uppercase truncate">
                 {siteConfig.shortName}
               </span>
-              <span className="text-xs font-mono text-slate-400 hidden sm:inline">
+              <span className="text-xs font-mono text-slate-400 hidden lg:inline">
                 — CIP {siteConfig.cip}
               </span>
             </div>

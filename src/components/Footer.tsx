@@ -9,13 +9,13 @@ export default function Footer() {
   );
 
   return (
-    <footer className="bg-[#05070B] border-t border-white/[0.08] py-12 text-slate-400">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+    <footer className="bg-[#05070B] border-t border-white/[0.08] py-10 sm:py-12 text-slate-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
           <div className="space-y-1.5">
             <div className="flex items-center justify-center md:justify-start gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
-              <span className="font-display font-bold text-base text-white tracking-tight uppercase">
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)] shrink-0" />
+              <span className="font-display font-bold text-sm sm:text-base text-white tracking-tight uppercase">
                 {siteConfig.fullName}
               </span>
             </div>
@@ -24,13 +24,13 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium max-w-full">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-blue-500/40 text-slate-200 hover:text-blue-400 px-4 py-2 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-blue-500/40 text-slate-200 hover:text-blue-400 px-3.5 sm:px-4 py-2 transition-colors max-w-full"
             >
-              <Mail className="w-3.5 h-3.5" />
-              <span>{siteConfig.email}</span>
+              <Mail className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{siteConfig.email}</span>
             </a>
 
             <a
